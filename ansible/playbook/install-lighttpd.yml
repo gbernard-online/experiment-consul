@@ -1,0 +1,79 @@
+#                --------------------------------------------- ghislain.bernard@gmail.com ------------------------------------------- #
+
+- name: Install Lighttpd
+  gather_facts: false
+  hosts: all
+
+  tasks:
+    - name: Installing Package
+      ansible.builtin.apt:
+        install_recommends: false
+        name: lighttpd
+        state: latest
+      become: true
+
+    ########################
+
+    - name: Setting Default
+      ansible.builtin.shell:
+        cmd: "{{ lookup('ansible.builtin.file', 'files/lighttpd/default.sh') }}"
+        executable: bash
+      register: result
+      changed_when: result.stdout | length > 0
+      become: true
+
+    ########################
+
+    - name: Enabling Service
+      ansible.builtin.systemd:
+        enabled: true
+        name: lighttpd.service
+      become: true
+
+    ########################
+
+    - name: Creating Directory
+      ansible.builtin.file:
+        dest: /srv/http
+        group: www-data
+        mode: u=rwx,g=rx,o=rx
+        owner: www-data
+        state: directory
+      become: true
+
+    - name: Creating Host Page
+      ansible.builtin.template:
+        dest: /srv/http/host.txt
+        mode: u=rw,g=r,o=r
+        src: files/lighttpd/srv/host.txt.j2
+      become: true
+
+    ########################
+
+    - name: Copying Configuration
+      ansible.builtin.copy:
+        dest: /etc/lighttpd/
+        mode: u=rw,g=r,o=r
+        src: lighttpd/etc/lighttpd.conf
+      become: true
+      notify:
+        - Restarting Service
+
+    ########################
+
+    - name: Starting Service
+      ansible.builtin.systemd:
+        name: lighttpd.service
+        state: started
+      become: true
+
+  ########################
+
+  handlers:
+    - name: Restarting Service
+      ansible.builtin.systemd:
+        name: lighttpd.service
+        state: restarted
+      become: true
+#
+# --------------------------------------------- ghislain.bernard@gmail.com ------------------------------------------- #
