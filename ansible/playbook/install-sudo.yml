@@ -1,0 +1,41 @@
+# --------------------------------------------- ghislain.bernard@gmail.com ------------------------------------------- #
+
+- name: Install Sudo
+  gather_facts: false
+  hosts: all
+
+  tasks:
+    - name: Installing Sudo
+      ansible.builtin.apt:
+        install_recommends: false
+        name: sudo
+        state: latest
+      become: true
+
+    ########################
+
+    - name: Setting Default
+      ansible.builtin.shell:
+        cmd: "{{ lookup('ansible.builtin.file', 'files/sudo/default.sh') }}"
+        executable: bash
+      register: result
+      changed_when: result.stdout | length > 0
+      become: true
+
+    ########################
+
+    - name: Copying Configuration
+      ansible.builtin.copy:
+        dest: /etc/
+        mode: u=rw,g=r,o=r
+        src: sudo/etc/sudo.conf
+      become: true
+
+    - name: Copying Permission Configuration
+      ansible.builtin.copy:
+        dest: /etc/
+        mode: u=r,g=r
+        src: sudo/etc/sudoers
+      become: true
+#
+# --------------------------------------------- ghislain.bernard@gmail.com ------------------------------------------- #
