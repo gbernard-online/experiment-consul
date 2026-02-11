@@ -1,0 +1,28 @@
+# --------------------------------------------- ghislain.bernard@gmail.com ------------------------------------------- #
+
+- name: Upgrade System
+  gather_facts: true
+  hosts: all
+
+  tasks:
+    - name: Upgrading Packages
+      ansible.builtin.apt:
+        autoclean: true
+        autoremove: true
+        update_cache: true
+        upgrade: full
+      become: true
+      notify:
+        - Rebooting Machine
+
+  ########################
+
+  handlers:
+    - name: Rebooting Machine
+      ansible.builtin.reboot:
+        boot_time_command: >-
+          {{ (ansible_facts.virtualization_type != 'docker') |
+          ternary('cat /proc/sys/kernel/random/boot_id', 'stat --format=%z /proc/1/cmdline') }}
+      become: true
+#
+# --------------------------------------------- ghislain.bernard@gmail.com ------------------------------------------- #
