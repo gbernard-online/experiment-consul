@@ -1,0 +1,42 @@
+global:
+  scrape_interval: 60s
+  scrape_timeout: 15s
+scrape_configs:
+  - basic_auth:
+      password: XXX
+      username: admin
+    job_name: prometheus
+    scheme: https
+    static_configs:
+      - targets:
+          - prometheus.homeware.ovh
+#  - basic_auth:
+#      password: XXX
+#      username: admin
+#    job_name: consul
+#    scheme: https
+#    metrics_path: /v1/agent/metrics
+#    params:
+#      format: ['prometheus']
+#    static_configs:
+#      - targets:
+#          - consul.homeware.ovh
+#  - job_name: consul
+#    metrics_path: /v1/agent/metrics
+#    params:
+#      format: ['prometheus']
+#    static_configs:
+#      - targets:
+#          - consul-server-1:8500
+#          - consul-server-2:8500
+#          - consul-server-3:8500
+#          - consul-server-4:8500
+#          - consul-server-5:8500
+  - basic_auth:
+      password: XXX
+      username: admin
+    metrics_path: /exporter/metrics
+    job_name: consul-exporter
+    static_configs:
+      - targets:
+          - consul.homeware.ovh
