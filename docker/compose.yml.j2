@@ -1,0 +1,22 @@
+networks:
+  docker:
+    external: true
+
+services:
+{%- for number in numbers %}
+  consul-agent-{{ number }}:
+    cap_add:
+      - SYS_ADMIN
+    cgroup: host
+    container_name: consul-agent-{{ number }}
+    hostname: consul-agent-{{ number }}
+    image: debian-systemd:$DEBIAN_VERSION
+    networks:
+      - docker
+    restart: unless-stopped
+    stdin_open: true
+    stop_grace_period: 1m
+    tty: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup
+{%- endfor %}
