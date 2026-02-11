@@ -1,0 +1,11 @@
+# --------------------------------------------- ghislain.bernard@gmail.com ------------------------------------------- #
+
+- name: Test Host
+  gather_facts: false
+  hosts: all
+
+  tasks:
+    - name: Pinging Remote
+      ansible.builtin.ping:
+#
+# --------------------------------------------- ghislain.bernard@gmail.com ------------------------------------------- #
