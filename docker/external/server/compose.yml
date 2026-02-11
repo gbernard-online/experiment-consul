@@ -1,0 +1,73 @@
+networks:
+  docker:
+    external: true
+
+services:
+  consul-server-1:
+    command: agent
+    container_name: consul-server-1
+    hostname: consul-server-1
+    image: hashicorp/consul:1.22.2
+    networks:
+      - docker
+    restart: unless-stopped
+    volumes:
+      - /opt/docker/consul/data-1:/consul/data
+      - /opt/docker/consul/etc/config.hcl:/consul/config/config.hcl:ro
+  consul-server-2:
+    command: agent
+    container_name: consul-server-2
+    hostname: consul-server-2
+    image: hashicorp/consul:1.22.2
+    networks:
+      - docker
+    restart: unless-stopped
+    volumes:
+      - /opt/docker/consul/data-2:/consul/data
+      - /opt/docker/consul/etc/config.hcl:/consul/config/config.hcl:ro
+  consul-server-3:
+    command: agent
+    container_name: consul-server-3
+    hostname: consul-server-3
+    image: hashicorp/consul:1.22.2
+    networks:
+      - docker
+    restart: unless-stopped
+    volumes:
+      - /opt/docker/consul/data-3:/consul/data
+      - /opt/docker/consul/etc/config.hcl:/consul/config/config.hcl:ro
+  consul-server-4:
+    command: agent
+    container_name: consul-server-4
+    hostname: consul-server-4
+    image: hashicorp/consul:1.22.2
+    networks:
+      - docker
+    restart: unless-stopped
+    volumes:
+      - /opt/docker/consul/data-4:/consul/data
+      - /opt/docker/consul/etc/config.hcl:/consul/config/config.hcl:ro
+  consul-server-5:
+    command: agent
+    container_name: consul-server-5
+    hostname: consul-server-5
+    image: hashicorp/consul:1.22.2
+    networks:
+      - docker
+    restart: unless-stopped
+    volumes:
+      - /opt/docker/consul/data-5:/consul/data
+      - /opt/docker/consul/etc/config.hcl:/consul/config/config.hcl:ro
+  consul-exporter:
+    command:
+      - --consul.server=https://consul.homeware.ovh
+      - --log.level=error
+      - --web.telemetry-path=/exporter/metrics
+    container_name: consul-exporter
+    environment:
+      - CONSUL_HTTP_AUTH=admin:$CONSUL_PASSWORD
+    hostname: consul-exporter
+    image: prom/consul-exporter:v0.13.0
+    networks:
+      - docker
+    restart: unless-stopped
