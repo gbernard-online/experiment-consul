@@ -1,0 +1,111 @@
+# --------------------------------------------- ghislain.bernard@gmail.com ------------------------------------------- #
+
+- name: Install Consul
+  gather_facts: true
+  hosts: all
+
+  tasks:
+    - name: Adding Repository Signature
+      ansible.builtin.get_url:
+        dest: /etc/apt/trusted.gpg.d/hashicorp.asc
+        mode: u=rw,g=r,o=r
+        url: https://apt.releases.hashicorp.com/gpg
+      become: true
+
+    - name: Adding Repository
+      ansible.builtin.apt_repository:
+        filename: hashicorp
+        repo: deb [arch=amd64] https://apt.releases.hashicorp.com {{ ansible_facts.distribution_release }} main
+        state: present
+      become: true
+
+    ########################
+
+    - name: Installing Package
+      ansible.builtin.apt:
+        install_recommends: false
+        name: consul
+        state: latest
+      become: true
+
+    - name: Installing Tool Package
+      ansible.builtin.apt:
+        install_recommends: false
+        name: python3-consul
+        state: latest
+      become: true
+
+    ########################
+
+    - name: Setting Default
+      ansible.builtin.shell:
+        cmd: "{{ lookup('ansible.builtin.file', 'files/consul/default.sh') }}"
+        executable: bash
+      register: result
+      changed_when: result.stdout | length > 0
+      become: true
+
+    ########################
+
+    - name: Enabling Service
+      ansible.builtin.systemd:
+        enabled: true
+        name: consul.service
+      become: true
+
+    ########################
+
+    - name: Copying Configuration
+      ansible.builtin.copy:
+        dest: /etc/consul.d/
+        group: consul
+        mode: u=rw,g=r,o=
+        owner: consul
+        src: files/consul/etc/consul.hcl
+      become: true
+      notify:
+        - Restarting Service
+
+    ########################
+
+    - name: Starting Service
+      ansible.builtin.systemd:
+        name: consul.service
+        state: started
+      become: true
+
+    ########################
+
+    - name: Flushing Handlers
+      ansible.builtin.meta: flush_handlers
+
+    - name: Copying Service Configurations
+      ansible.builtin.template:
+        dest: /etc/consul.d/
+        group: consul
+        mode: u=rw,g=r,o=
+        owner: consul
+        src: 'files/consul/etc/{{ item }}.hcl'
+      become: true
+      loop:
+        - lighttpd
+        - sshd
+      notify:
+        - Reloading Service
+
+  ########################
+
+  handlers:
+    - name: Restarting Service
+      ansible.builtin.systemd:
+        name: consul.service
+        state: restarted
+      become: true
+
+    - name: Reloading Service
+      ansible.builtin.command:
+        cmd: consul reload
+      changed_when: true
+      become: true
+#
+# --------------------------------------------- ghislain.bernard@gmail.com ------------------------------------------- #
