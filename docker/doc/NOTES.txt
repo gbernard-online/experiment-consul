@@ -1,0 +1,7 @@
+pip install --upgrade --requirement=requirements.txt
+jinja2 --version
+
+seq --equal-width 1 3 | jq --raw-input . | jq --slurp '{"numbers": .}' | jinja2 compose.yml.j2 | tee compose.yml
+
+docker compose up --detach
+docker compose down
