@@ -1,0 +1,131 @@
+networks:
+  docker:
+    external: true
+
+services:
+  consul-agent-1:
+    cap_add:
+      - SYS_ADMIN
+    cgroup: host
+    container_name: consul-agent-1
+    hostname: consul-agent-1
+    image: debian-systemd:$DEBIAN_VERSION
+    networks:
+      - docker
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup
+  consul-agent-2:
+    cap_add:
+      - SYS_ADMIN
+    cgroup: host
+    container_name: consul-agent-2
+    hostname: consul-agent-2
+    image: debian-systemd:$DEBIAN_VERSION
+    networks:
+      - docker
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup
+  consul-agent-3:
+    cap_add:
+      - SYS_ADMIN
+    cgroup: host
+    container_name: consul-agent-3
+    hostname: consul-agent-3
+    image: debian-systemd:$DEBIAN_VERSION
+    networks:
+      - docker
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup
+  consul-agent-4:
+    cap_add:
+      - SYS_ADMIN
+    cgroup: host
+    container_name: consul-agent-4
+    hostname: consul-agent-4
+    image: debian-systemd:$DEBIAN_VERSION
+    networks:
+      - docker
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup
+  consul-agent-5:
+    cap_add:
+      - SYS_ADMIN
+    cgroup: host
+    container_name: consul-agent-5
+    hostname: consul-agent-5
+    image: debian-systemd:$DEBIAN_VERSION
+    networks:
+      - docker
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup
+  consul-agent-6:
+    cap_add:
+      - SYS_ADMIN
+    cgroup: host
+    container_name: consul-agent-6
+    hostname: consul-agent-6
+    image: debian-systemd:$DEBIAN_VERSION
+    networks:
+      - docker
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup
+  consul-agent-7:
+    cap_add:
+      - SYS_ADMIN
+    cgroup: host
+    container_name: consul-agent-7
+    hostname: consul-agent-7
+    image: debian-systemd:$DEBIAN_VERSION
+    networks:
+      - docker
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup
+  consul-agent-8:
+    cap_add:
+      - SYS_ADMIN
+    cgroup: host
+    container_name: consul-agent-8
+    hostname: consul-agent-8
+    image: debian-systemd:$DEBIAN_VERSION
+    networks:
+      - docker
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup
+  consul-agent-9:
+    cap_add:
+      - SYS_ADMIN
+    cgroup: host
+    container_name: consul-agent-9
+    hostname: consul-agent-9
+    image: debian-systemd:$DEBIAN_VERSION
+    networks:
+      - docker
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup
