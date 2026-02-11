@@ -1,0 +1,3 @@
+REF: https://une-tasse-de.cafe/blog/consul
+REF: https://blog.wescale.fr/ansibled-consul-securise
+REF: https://blog.wescale.fr/kubernetes-sur-aws-eks-ecs-ou-nomad
