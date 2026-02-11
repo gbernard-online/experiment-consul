@@ -41,6 +41,7 @@ docker/compose.yml.j2
 docker/doc/NOTES.txt
 docker/external/server/compose.yml
 docker/external/server/config.hcl
+docker/external/server/prometheus.yml
 docker/requirements.txt
 notebook/img/github.webp
 notebook/img/linkedin.webp
