@@ -1,0 +1,7 @@
+exclude_paths:
+  - '**/files/**/*.yaml'
+  - '*-vault.yml'
+
+skip_list:
+  - var-naming[no-role-prefix]
+  - package-latest
